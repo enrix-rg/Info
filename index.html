@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gigantes de la Tecnología</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        main {
+            margin-top: 70px;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #764ba2;
+            margin: 2rem 0 1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .company-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section ul {
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .footer-section li {
+            margin: 0.5rem 0;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #00d4ff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.5rem;
+                font-size: 0.8rem;
+                flex-wrap: wrap;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h3 {
+                font-size: 1.2rem;
+            }
+            
+            .container {
+                padding: 1.5rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            nav {
+                padding: 0 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            footer {
+                padding: 2rem 1rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .nav-links {
+                font-size: 0.75rem;
+                gap: 0.3rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .product-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">⚡ Super Info</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#intel">Intel</a></li>
+                <li><a href="#amd">AMD</a></li>
+                <li><a href="#nvidia">Nvidia</a></li>
+                <li><a href="#tsmc">TSMC</a></li>
+                <li><a href="#otros">Otros</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio">
+            <div class="container">
+                <h1>🚀 Gigantes de la Tecnología</h1>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">Descubre las empresas que impulsan la revolución tecnológica mundial. Desde procesadores hasta tarjetas gráficas, memoria RAM y consolas de videojuegos.</p>
+                <div class="products-grid" style="margin-top: 3rem;">
+                    <div class="product-card">
+                        <h4>🖥️ Procesadores</h4>
+                        <p>Intel, AMD y la potencia de cómputo moderna</p>
+                    </div>
+                    <div class="product-card">
+                        <h4>🎮 Tarjetas Gráficas</h4>
+                        <p>Nvidia, AMD y el poder del gaming</p>
+                    </div>
+                    <div class="product-card">
+                        <h4>💾 Componentes</h4>
+                        <p>Placas base, RAM y almacenamiento</p>
+                    </div>
+                    <div class="product-card">
+                        <h4>🎯 Consolas</h4>
+                        <p>PlayStation, Xbox y Nintendo</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="intel">
+            <div class="container">
+                <h2>🔵 Intel Corporation</h2>
+                <div class="company-info">
+                    <p><span class="highlight">Fundada en 1968</span>, Intel es el gigante estadounidense líder en fabricación de procesadores.</p>
+                </div>
+                
+                <h3>💻 Productos Principales</h3>
+                <ul>
+                    <li><strong>Procesadores Core (i3, i5, i7, i9):</strong> Para computadoras de escritorio y portátiles</li>
+                    <li><strong>Serie Xeon:</strong> Procesadores para servidores y estaciones de trabajo</li>
+                    <li><strong>Procesadores Celeron y Pentium:</strong> Gama de entrada</li>
+                    <li><strong>Chipsets:</strong> Para placas base</li>
+                    <li><strong>Intel Arc:</strong> Tarjetas gráficas dedicadas (nueva línea)</li>
+                </ul>
+
+                <h3>🏆 Logros Destacados</h3>
+                <ul>
+                    <li>Líder histórico en el mercado de CPUs</li>
+                    <li>Arquitectura x86 dominante en PCs</li>
+                    <li>Tecnología de fabricación a 7nm y menores</li>
+                    <li>Integración de gráficos Intel Iris Xe</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="amd">
+            <div class="container">
+                <h2>🔴 AMD (Advanced Micro Devices)</h2>
+                <div class="company-info">
+                    <p><span class="highlight">Fundada en 1969</span>, AMD es el principal competidor de Intel y líder en innovación.</p>
+                </div>
+                
+                <h3>💻 Productos Principales</h3>
+                <ul>
+                    <li><strong>Procesadores Ryzen (3, 5, 7, 9):</strong> CPUs de alto rendimiento para gaming y productividad</li>
+                    <li><strong>Threadripper:</strong> Procesadores HEDT (High-End Desktop)</li>
+                    <li><strong>EPYC:</strong> Procesadores para servidores</li>
+                    <li><strong>Tarjetas Gráficas Radeon (RX 6000/7000):</strong> GPUs para gaming y profesionales</li>
+                    <li><strong>APUs:</strong> Procesadores con gráficos integrados</li>
+                </ul>
+
+                <h3>🏆 Innovaciones</h3>
+                <ul>
+                    <li>Arquitectura Zen revolucionaria</li>
+                    <li>Primera en adoptar 7nm en CPUs mainstream</li>
+                    <li>Tecnología 3D V-Cache</li>
+                    <li>Ray Tracing en sus GPUs Radeon</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="nvidia">
+            <div class="container">
+                <h2>🟢 Nvidia Corporation</h2>
+                <div class="company-info">
+                    <p><span class="highlight">Fundada en 1993</span>, Nvidia domina el mercado de tarjetas gráficas y es líder en IA.</p>
+                </div>
+                
+                <h3>🎮 Productos Principales</h3>
+                <ul>
+                    <li><strong>GeForce RTX 40 Series:</strong> Tarjetas gráficas para gaming de última generación</li>
+                    <li><strong>GeForce GTX:</strong> Línea anterior, aún popular</li>
+                    <li><strong>RTX para Profesionales:</strong> Serie Quadro/RTX A-Series</li>
+                    <li><strong>Tesla/A100/H100:</strong> GPUs para centros de datos e IA</li>
+                    <li><strong>Nvidia Shield:</strong> Dispositivo de streaming</li>
+                </ul>
+
+                <h3>🏆 Tecnologías Revolucionarias</h3>
+                <ul>
+                    <li>Ray Tracing en tiempo real</li>
+                    <li>DLSS (Deep Learning Super Sampling)</li>
+                    <li>Arquitectura Ada Lovelace</li>
+                    <li>CUDA para computación paralela</li>
+                    <li>Líder absoluto en IA y Machine Learning</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="tsmc">
+            <div class="container">
+                <h2>🟠 TSMC (Taiwan Semiconductor)</h2>
+                <div class="company-info">
+                    <p><span class="highlight">Fundada en 1987</span>, TSMC es el mayor fabricante de semiconductores del mundo.</p>
+                </div>
+                
+                <h3>🏭 Importancia Global</h3>
+                <ul>
+                    <li><strong>Fabricante para todos:</strong> Produce chips para AMD, Nvidia, Apple, Qualcomm y muchos más</li>
+                    <li><strong>Tecnología líder:</strong> Pionera en procesos de 3nm y 5nm</li>
+                    <li><strong>Capacidad masiva:</strong> Miles de millones de transistores en cada chip</li>
+                    <li><strong>No diseña chips:</strong> Solo fabrica los diseños de otras empresas (foundry pura)</li>
+                </ul>
+
+                <h3>🏆 Logros Tecnológicos</h3>
+                <ul>
+                    <li>Proceso de fabricación a 3nm en producción</li>
+                    <li>Más del 50% del mercado global de foundries</li>
+                    <li>Tecnología N3E y N2 en desarrollo</li>
+                    <li>Inversiones masivas en nuevas fábricas</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="otros">
+            <div class="container">
+                <h2>🌟 Otros Gigantes Tecnológicos</h2>
+                
+                <h3>🔧 Fabricantes de Placas Base</h3>
+                <div class="company-info">
+                    <ul>
+                        <li><strong>ASUS:</strong> ROG (Republic of Gamers), TUF Gaming, Prime</li>
+                        <li><strong>MSI:</strong> Gaming, Pro, MPG series</li>
+                        <li><strong>Gigabyte:</strong> Aorus, Gaming, Ultra Durable</li>
+                        <li><strong>ASRock:</strong> Phantom Gaming, Taichi</li>
+                    </ul>
+                </div>
+
+                <h3>💾 Memoria RAM</h3>
+                <div class="company-info">
+                    <ul>
+                        <li><strong>Corsair:</strong> Vengeance, Dominator Platinum</li>
+                        <li><strong>G.Skill:</strong> Trident Z, Ripjaws</li>
+                        <li><strong>Kingston:</strong> HyperX, Fury</li>
+                        <li><strong>Crucial:</strong> Ballistix</li>
+                        <li><strong>Samsung:</strong> Líder en fabricación de chips DRAM</li>
+                    </ul>
+                </div>
+
+                <h3>🎮 Consolas de Videojuegos</h3>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <h4>PlayStation 5</h4>
+                        <p><strong>Sony:</strong> GPU AMD RDNA 2, SSD ultra rápido, 4K gaming</p>
+                    </div>
+                    <div class="product-card">
+                        <h4>Xbox Series X/S</h4>
+                        <p><strong>Microsoft:</strong> AMD Zen 2, 12 TFLOPS, Game Pass</p>
+                    </div>
+                    <div class="product-card">
+                        <h4>Nintendo Switch</h4>
+                        <p><strong>Nintendo:</strong> Nvidia Tegra, híbrida portátil/sobremesa</p>
+                    </div>
+                </div>
+
+                <h3>💿 Almacenamiento</h3>
+                <div class="company-info">
+                    <ul>
+                        <li><strong>Samsung:</strong> SSDs 980/990 Pro, líder en NVMe</li>
+                        <li><strong>Western Digital:</strong> WD Black, Blue, Red</li>
+                        <li><strong>Seagate:</strong> HDDs y SSDs FireCuda</li>
+                        <li><strong>Crucial:</strong> SSDs MX y P-Series</li>
+                        <li><strong>Kingston:</strong> KC3000, NV2</li>
+                    </ul>
+                </div>
+
+                <h3>🖥️ Monitores</h3>
+                <div class="company-info">
+                    <ul>
+                        <li><strong>Samsung:</strong> Odyssey G-Series gaming</li>
+                        <li><strong>LG:</strong> UltraGear, paneles IPS y OLED</li>
+                        <li><strong>ASUS:</strong> ROG Swift, TUF Gaming</li>
+                        <li><strong>Acer:</strong> Predator, Nitro</li>
+                        <li><strong>BenQ:</strong> Zowie para esports</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>⚡ Super Info</h3>
+                <p>Tu fuente de información sobre los gigantes de la tecnología. Descubre las empresas que están revolucionando el mundo digital.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="YouTube">📺</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Navegación Rápida</h3>
+                <ul>
+                    <li><a href="#inicio">🏠 Inicio</a></li>
+                    <li><a href="#intel">🔵 Intel</a></li>
+                    <li><a href="#amd">🔴 AMD</a></li>
+                    <li><a href="#nvidia">🟢 Nvidia</a></li>
+                    <li><a href="#tsmc">🟠 TSMC</a></li>
+                    <li><a href="#otros">🌟 Otros Fabricantes</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Categorías</h3>
+                <ul>
+                    <li>💻 Procesadores</li>
+                    <li>🎮 Tarjetas Gráficas</li>
+                    <li>🔧 Placas Base</li>
+                    <li>💾 Memoria RAM</li>
+                    <li>💿 Almacenamiento</li>
+                    <li>🎯 Consolas</li>
+                    <li>🖥️ Monitores</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul>
+                    <li>📧 info@SuperInfo.com</li>
+                    <li>📱 +1 (809) 402-1234</li>
+                    <li>📍 Calle M, DO</li>
+                    <li>🕐 Lun - Vie: 9:00 - 18:00</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Super Info. Todos los derechos reservados. | Diseñado por Enrique Rodríguez González</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = 'white';
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = '#00d4ff';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
